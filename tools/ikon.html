@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Uygulama ikonu çizici: tools/ikon.html?s=BOY&k=ORAN  (ikon.yml başsız Chrome ile ekran görüntüsünü alır) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{position:absolute;left:0;top:0}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { drawIcon } from '../js/cizim/sahne.js';
+const q = new URLSearchParams(location.search);
+const S = Number(q.get('s') || 512), k = Number(q.get('k') || 1);
+const cv = document.getElementById('c');
+cv.width = S; cv.height = S;
+cv.style.width = S + 'px'; cv.style.height = S + 'px';
+drawIcon(cv.getContext('2d'), S, k);
+window.hazir = true;
+</script></body></html>

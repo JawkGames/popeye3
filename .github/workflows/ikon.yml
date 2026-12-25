@@ -1,0 +1,53 @@
+name: İkonları Üret
+
+# Uygulama ve web ikonları kodla çizilen Popeye'den (tools/ikon.html) başsız Chrome ile üretilir ve depoya yazılır.
+on:
+  push:
+    branches: [main]
+    paths: ['js/cizim/**', 'tools/ikon.html', 'tools/ikon_kes.py', '.github/workflows/ikon.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ikon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pillow
+        run: pip install pillow
+      - name: İkonları çiz
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          CH=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          echo "Chrome: $CH"
+          shot() {
+            mkdir -p "$(dirname "$1")"
+            "$CH" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --default-background-color=00000000 \
+              --force-device-scale-factor=1 --window-size=$2,$2 --virtual-time-budget=4000 \
+              --screenshot="$PWD/$1" "http://localhost:8765/tools/ikon.html?s=$2&k=$3" 2>/dev/null
+            python3 tools/ikon_kes.py "$1" "$2"
+          }
+          shot assets/icons/favicon.png 64 1
+          shot assets/icons/icon-192.png 192 1
+          shot assets/icons/icon-512.png 512 1
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            ad=${d%%:*}; boy=${d##*:}
+            shot android-res/mipmap-$ad/ic_launcher.png $boy 1
+            shot android-res/mipmap-$ad/ic_launcher_round.png $boy 1
+            shot android-res/mipmap-$ad/ic_launcher_foreground.png $((boy * 108 / 48)) 0.62
+          done
+          mkdir -p android-res/values
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#00000000</color>\n</resources>\n' > android-res/values/ic_launcher_background.xml
+          ls -la assets/icons android-res/*
+      - name: Depoya yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/icons android-res
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -m "İkonlar yeniden üretildi"
+          git pull --rebase origin main
+          git push origin HEAD:main
