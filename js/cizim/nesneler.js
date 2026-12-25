@@ -116,7 +116,7 @@ export function drawBrick(c, w, h, b, colors) {
 // ==================== TEKNE + POPEYE + TAHTA (raket) ====================
 // Popeye küçük teknesinde durur, başının üstünde uzun bir tahta taşır: konserve bu tahtadan seker.
 // Başlangıç (0, 0) = tahtanın üst kenarının ortası. o: { w, t, cannon, anchor, spinach, cheer, bounce, flash, bob }
-export const BOAT = { w: 56, top: 24, h: 15, popeyeY: 20, popeyeS: 28 };
+export const BOAT = { w: 60, top: 36, h: 16, popeyeY: 26.5, popeyeS: 44 };
 
 export function drawBoat(c, o) {
   prep(c);

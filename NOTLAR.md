@@ -33,4 +33,5 @@
 Sandık vuruşu, tahtaya sekme, suya düşme ve müzikler kodla üretilir (`audio.js` `blip`, `splash`, `TUNES`).
 
 ## Sürüm geçmişi
+- v1.0.1: Popeye büyüdü (tahtayı başının üstünde taşır), deniz biraz aşağı indi, bildirimler küçüldü.
 - v1.0.0: İlk sürüm. 60 bölüm, 9 güç, martılar, 6 dünya, 16 dil, AdMob (geçiş, ödüllü, ödüllü geçiş), kodla çizilen tüm görseller, ikon üretim iş akışı.

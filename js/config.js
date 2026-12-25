@@ -5,7 +5,7 @@
 import { deviceLanguage } from './lang/index.js';
 
 // Oyun sürümü (her değişiklikte artırılır; Android sürüm adı da buradan okunur)
-export const META = { surum: '1.0.0', ad: 'Popeye Brick' };
+export const META = { surum: '1.0.1', ad: 'Popeye Brick' };
 
 // ==================== REKLAM (AdMob) ====================
 export const AD_CONFIG = {
@@ -27,7 +27,7 @@ export const FIELD = {
   left: 15, right: 375,   // yan duvarların iç kenarı
   top: 66,                // üst direğin alt kenarı
   paddleY: 572,           // Popeye'nin başının üstündeki tahtanın üst kenarı (topun sektiği çizgi)
-  seaY: 606,              // deniz yüzeyi: top bunun altına düşerse kaybolur
+  seaY: 625,              // deniz yüzeyi: top bunun altına düşerse kaybolur
   barY: 640,              // dokunmatik tuş bandının başı
 };
 export const FIXED_DT = 1 / 60;

@@ -121,7 +121,7 @@ svg { width: 100%; height: 100%; fill: currentColor; display: block; }
 #banner .b2 { font-size: calc(var(--u) * 5.4); color: #ffb3a8; }
 @keyframes banner { 0% { opacity: 0; transform: scale(0.7); } 15% { opacity: 1; transform: scale(1.04); } 25% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 #toasts { position: fixed; left: 0; right: 0; top: calc(var(--u) * 17); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1); pointer-events: none; }
-.toast { padding: calc(var(--u) * 0.9) calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: var(--ink); background: linear-gradient(180deg, #ffeb7a 0%, #ffc233 100%); border: calc(var(--u) * 0.45) solid var(--ink); border-radius: calc(var(--u) * 4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 calc(var(--u) * 0.55) 0 var(--ink); animation: toast 2s ease-out both; }
+.toast { padding: calc(var(--u) * 0.6) calc(var(--u) * 2.2); font-size: calc(var(--u) * 2.6); color: var(--ink); background: linear-gradient(180deg, #ffeb7a 0%, #ffc233 100%); border: calc(var(--u) * 0.45) solid var(--ink); border-radius: calc(var(--u) * 4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 calc(var(--u) * 0.55) 0 var(--ink); animation: toast 2s ease-out both; }
 @keyframes toast { 0% { opacity: 0; transform: translateY(-60%); } 10% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40%); } }
 
 /* ---------- pencereler ---------- */
